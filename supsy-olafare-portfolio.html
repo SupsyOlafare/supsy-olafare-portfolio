@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Supsy Olafare | HR Business Partner & Labour Relations</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --navy: #0d1b2e;
+    --navy2: #162338;
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --cream: #f7f3ee;
+    --cream2: #ede8e0;
+    --text: #1a1a2e;
+    --muted: #6b7280;
+    --white: #ffffff;
+    --accent: #2563a8;
+    --card-bg: rgba(255,255,255,0.06);
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--navy);
+    color: var(--white);
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* ─── CUSTOM CURSOR ─── */
+  .cursor {
+    width: 8px; height: 8px;
+    background: var(--gold);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.15s ease;
+    mix-blend-mode: difference;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.4rem 4rem;
+    background: rgba(13,27,46,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--gold);
+    letter-spacing: 0.02em;
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: color 0.25s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    position: relative;
+    overflow: hidden;
+    padding: 8rem 4rem 4rem;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 70% 40%, rgba(37,99,168,0.18) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 40% at 20% 80%, rgba(201,168,76,0.12) 0%, transparent 50%),
+      linear-gradient(160deg, #0d1b2e 0%, #0a1525 50%, #111827 100%);
+  }
+
+  .hero-grid {
+    position: absolute; inset: 0; opacity: 0.04;
+    background-image:
+      linear-gradient(rgba(201,168,76,0.8) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.8) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    max-width: 900px;
+    text-align: center;
+  }
+
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 0.75rem;
+    font-size: 0.75rem; font-weight: 500;
+    letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s ease forwards;
+  }
+  .hero-eyebrow::before, .hero-eyebrow::after {
+    content: '';
+    display: block; width: 40px; height: 1px;
+    background: var(--gold); opacity: 0.6;
+  }
+
+  .hero-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 8vw, 7rem);
+    font-weight: 300;
+    line-height: 0.95;
+    letter-spacing: -0.01em;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.4s ease forwards;
+  }
+  .hero-name span { color: var(--gold); font-style: italic; }
+
+  .hero-title {
+    font-size: 1.05rem;
+    font-weight: 300;
+    color: rgba(255,255,255,0.6);
+    letter-spacing: 0.06em;
+    margin-bottom: 2.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.6s ease forwards;
+  }
+
+  .hero-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-style: italic;
+    color: rgba(255,255,255,0.85);
+    max-width: 600px; margin: 0 auto 3rem;
+    line-height: 1.6;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.8s ease forwards;
+  }
+
+  .hero-ctas {
+    display: flex; gap: 1.25rem; justify-content: center; flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.8s 1s ease forwards;
+  }
+
+  .btn-primary {
+    padding: 0.9rem 2.5rem;
+    background: var(--gold);
+    color: var(--navy);
+    font-size: 0.8rem; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    border: 2px solid var(--gold);
+  }
+  .btn-primary:hover { background: transparent; color: var(--gold); }
+
+  .btn-outline {
+    padding: 0.9rem 2.5rem;
+    background: transparent;
+    color: rgba(255,255,255,0.8);
+    font-size: 0.8rem; font-weight: 500;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    text-decoration: none;
+    border: 1px solid rgba(255,255,255,0.25);
+    transition: all 0.3s ease;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  .hero-stats {
+    margin-top: 5rem;
+    display: flex; justify-content: center; gap: 4rem;
+    padding-top: 3rem;
+    border-top: 1px solid rgba(201,168,76,0.2);
+    opacity: 0;
+    animation: fadeUp 0.8s 1.2s ease forwards;
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem; font-weight: 300;
+    color: var(--gold); line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.72rem; font-weight: 500;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    color: rgba(255,255,255,0.45);
+    margin-top: 0.4rem;
+  }
+
+  /* ─── SECTIONS ─── */
+  section { padding: 7rem 4rem; }
+
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+
+  .section-label {
+    font-size: 0.72rem; font-weight: 500;
+    letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.75rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .section-label::after {
+    content: ''; display: block; flex: 1; max-width: 60px;
+    height: 1px; background: var(--gold); opacity: 0.4;
+  }
+
+  .section-heading {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 4vw, 3.2rem);
+    font-weight: 300; line-height: 1.15;
+    margin-bottom: 3rem;
+    color: var(--white);
+  }
+
+  /* ─── ABOUT ─── */
+  .about { background: var(--navy2); }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+
+  .about-text p {
+    color: rgba(255,255,255,0.7);
+    line-height: 1.85;
+    margin-bottom: 1.25rem;
+    font-size: 1rem;
+  }
+
+  .about-text p strong { color: var(--gold); font-weight: 500; }
+
+  .about-values { display: flex; flex-direction: column; gap: 1.5rem; }
+
+  .value-item {
+    padding: 1.5rem;
+    border: 1px solid rgba(201,168,76,0.15);
+    border-left: 3px solid var(--gold);
+    background: rgba(201,168,76,0.03);
+    transition: all 0.3s;
+  }
+  .value-item:hover {
+    background: rgba(201,168,76,0.07);
+    transform: translateX(4px);
+  }
+  .value-item h4 {
+    font-size: 0.85rem; font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 0.4rem;
+  }
+  .value-item p { font-size: 0.9rem; color: rgba(255,255,255,0.6); }
+
+  /* ─── EXPERTISE ─── */
+  .expertise { background: var(--navy); }
+
+  .expertise-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .expertise-card {
+    padding: 2rem;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.07);
+    transition: all 0.35s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .expertise-card::before {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.35s ease;
+  }
+  .expertise-card:hover { background: rgba(201,168,76,0.06); border-color: rgba(201,168,76,0.2); transform: translateY(-4px); }
+  .expertise-card:hover::before { transform: scaleX(1); }
+
+  .card-icon {
+    font-size: 1.75rem; margin-bottom: 1rem;
+  }
+  .card-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem; font-weight: 600;
+    color: var(--white); margin-bottom: 0.75rem;
+  }
+  .card-desc { font-size: 0.87rem; color: rgba(255,255,255,0.55); line-height: 1.75; }
+
+  /* ─── EXPERIENCE TIMELINE ─── */
+  .experience { background: var(--navy2); }
+
+  .timeline { position: relative; padding-left: 2rem; }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 0; top: 0.5rem; bottom: 0.5rem;
+    width: 1px; background: rgba(201,168,76,0.25);
+  }
+
+  .timeline-item {
+    position: relative; margin-bottom: 3.5rem;
+    padding-left: 2.5rem;
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: all 0.6s ease;
+  }
+  .timeline-item.visible { opacity: 1; transform: translateX(0); }
+
+  .timeline-dot {
+    position: absolute; left: -2rem;
+    top: 0.4rem;
+    width: 13px; height: 13px;
+    background: var(--gold);
+    border-radius: 50%;
+    border: 2px solid var(--navy2);
+    transform: translateX(50%);
+  }
+
+  .timeline-period {
+    font-size: 0.72rem; font-weight: 500;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 0.4rem;
+  }
+
+  .timeline-role {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem; font-weight: 600;
+    color: var(--white); line-height: 1.2; margin-bottom: 0.25rem;
+  }
+
+  .timeline-company {
+    font-size: 0.88rem; color: rgba(255,255,255,0.5);
+    margin-bottom: 1rem; font-weight: 300;
+    letter-spacing: 0.04em;
+  }
+
+  .timeline-bullets {
+    list-style: none;
+    display: flex; flex-direction: column; gap: 0.5rem;
+  }
+  .timeline-bullets li {
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.65;
+    padding-left: 1.25rem;
+    position: relative;
+  }
+  .timeline-bullets li::before {
+    content: '—';
+    position: absolute; left: 0;
+    color: var(--gold); font-size: 0.8rem;
+  }
+
+  /* ─── SKILLS ─── */
+  .skills-section { background: var(--navy); }
+
+  .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+
+  .skill-group h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem; font-weight: 600;
+    color: var(--gold); margin-bottom: 1.25rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+  }
+
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+
+  .skill-tag {
+    padding: 0.4rem 0.9rem;
+    font-size: 0.78rem; font-weight: 400;
+    letter-spacing: 0.04em;
+    border: 1px solid rgba(255,255,255,0.12);
+    color: rgba(255,255,255,0.7);
+    transition: all 0.25s;
+    cursor: default;
+  }
+  .skill-tag:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+    background: rgba(201,168,76,0.06);
+  }
+
+  .systems-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 1rem; margin-top: 3rem;
+  }
+  .system-chip {
+    padding: 1rem;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.07);
+    text-align: center;
+    font-size: 0.8rem; font-weight: 500;
+    color: rgba(255,255,255,0.65);
+    transition: all 0.25s;
+  }
+  .system-chip:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* ─── CREDENTIALS ─── */
+  .credentials { background: var(--navy2); }
+  .cred-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+  .cred-card {
+    display: flex; align-items: flex-start; gap: 1.25rem;
+    padding: 1.5rem;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.07);
+    transition: all 0.3s;
+  }
+  .cred-card:hover { border-color: rgba(201,168,76,0.3); background: rgba(201,168,76,0.04); }
+  .cred-icon { font-size: 1.5rem; flex-shrink: 0; }
+  .cred-info h4 { font-size: 0.92rem; font-weight: 600; color: var(--white); margin-bottom: 0.25rem; }
+  .cred-info p { font-size: 0.8rem; color: rgba(255,255,255,0.5); }
+  .cred-badge {
+    display: inline-block; margin-top: 0.4rem;
+    padding: 0.18rem 0.6rem;
+    font-size: 0.68rem; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--gold);
+    border: 1px solid rgba(201,168,76,0.4);
+  }
+
+  /* ─── CONTACT ─── */
+  .contact {
+    background: var(--navy);
+    text-align: center;
+  }
+  .contact-box {
+    max-width: 680px; margin: 0 auto;
+    padding: 4rem;
+    border: 1px solid rgba(201,168,76,0.2);
+    background: rgba(201,168,76,0.03);
+    position: relative;
+  }
+  .contact-box::before, .contact-box::after {
+    content: '';
+    position: absolute;
+    width: 40px; height: 40px;
+    border-color: var(--gold);
+    border-style: solid;
+    opacity: 0.5;
+  }
+  .contact-box::before { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
+  .contact-box::after  { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
+
+  .contact-box p {
+    color: rgba(255,255,255,0.6);
+    line-height: 1.8; margin-bottom: 2rem;
+  }
+  .contact-details { display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 2.5rem; }
+  .contact-item {
+    display: flex; align-items: center; justify-content: center; gap: 0.75rem;
+    font-size: 0.9rem; color: rgba(255,255,255,0.7);
+  }
+  .contact-item a { color: var(--gold); text-decoration: none; }
+  .contact-item a:hover { text-decoration: underline; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #080f1a;
+    padding: 2rem 4rem;
+    display: flex; justify-content: space-between; align-items: center;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+  footer p { font-size: 0.78rem; color: rgba(255,255,255,0.3); }
+  .footer-gold { color: var(--gold); }
+
+  /* ─── SCROLL REVEAL ─── */
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: all 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    nav { padding: 1.2rem 2rem; }
+    .nav-links { display: none; }
+    section { padding: 5rem 2rem; }
+    .hero { padding: 7rem 2rem 4rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .expertise-grid { grid-template-columns: 1fr 1fr; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .cred-grid { grid-template-columns: 1fr; }
+    .hero-stats { gap: 2rem; }
+    .systems-grid { grid-template-columns: repeat(2, 1fr); }
+    footer { flex-direction: column; gap: 1rem; text-align: center; }
+  }
+  @media (max-width: 600px) {
+    .expertise-grid { grid-template-columns: 1fr; }
+    .hero-stats { flex-wrap: wrap; gap: 1.5rem; }
+    .contact-box { padding: 2rem; }
+    .systems-grid { grid-template-columns: repeat(2,1fr); }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">S. Olafare</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#expertise">Expertise</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#credentials">Credentials</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">HR Business Partner &amp; Labour Relations</div>
+    <h1 class="hero-name">Supsy <span>Olafare</span></h1>
+    <p class="hero-title">CHRP (In Progress) &nbsp;·&nbsp; Brampton, Ontario &nbsp;·&nbsp; HRPA Member</p>
+    <p class="hero-tagline">"Trusted advisor to senior leaders — where people strategy meets business outcomes."</p>
+    <div class="hero-ctas">
+      <a href="#experience" class="btn-primary">View Experience</a>
+      <a href="#contact" class="btn-outline">Get In Touch</a>
+      <a href="https://www.linkedin.com/in/supsy-olafare" target="_blank" class="btn-outline">LinkedIn ↗</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">9+</div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">4</div>
+        <div class="stat-label">Industries Served</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">5+</div>
+        <div class="stat-label">Key Legislation Areas</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">3</div>
+        <div class="stat-label">Provincial Scopes</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="section-inner">
+    <div class="section-label">About Me</div>
+    <h2 class="section-heading">Strategic. Collaborative.<br/><em style="font-style:italic;color:var(--gold);">People-Centred.</em></h2>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>I am a <strong>Strategic HR Business Partner</strong> with over 9 years of progressive experience guiding organizations through complex employee relations, workforce planning, and labour matters across highly regulated environments.</p>
+        <p>My career spans <strong>healthcare, finance, logistics, and energy sectors</strong> — giving me a rare breadth of perspective on how HR can serve as both a compliance anchor and a culture catalyst.</p>
+        <p>I specialize in being a <strong>trusted advisor to senior leaders</strong> — offering expert, practical guidance on collective agreements, workplace investigations, grievance management, and HR risk mitigation, all grounded in Ontario and Canadian employment legislation.</p>
+        <p>I believe great HR isn't just about processes — it's about <strong>building workplaces where people can do their best work</strong>. That belief shapes how I show up every day: as a partner, an advocate, and a problem-solver.</p>
+      </div>
+      <div class="about-values reveal">
+        <div class="value-item">
+          <h4>🤝 Trusted Partnership</h4>
+          <p>I build genuine relationships with leaders at all levels — providing candid, business-aligned HR counsel they can count on.</p>
+        </div>
+        <div class="value-item">
+          <h4>⚖️ Fairness & Compliance</h4>
+          <p>Every decision I advise on is grounded in legislation, equity, and organizational integrity — protecting both people and the business.</p>
+        </div>
+        <div class="value-item">
+          <h4>📊 Data-Driven Decisions</h4>
+          <p>I leverage HR analytics and workforce metrics to identify trends, surface risks early, and present insights that drive smart leadership decisions.</p>
+        </div>
+        <div class="value-item">
+          <h4>🌍 DEI as Practice</h4>
+          <p>Diversity, equity, and inclusion aren't boxes to tick — they're embedded into every program I design and every conversation I lead.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERTISE -->
+<section class="expertise" id="expertise">
+  <div class="section-inner">
+    <div class="section-label">Core Expertise</div>
+    <h2 class="section-heading reveal">What I Bring to<br/>Every Organization</h2>
+    <div class="expertise-grid">
+      <div class="expertise-card reveal">
+        <div class="card-icon">🏛️</div>
+        <div class="card-title">Employee & Labour Relations</div>
+        <p class="card-desc">Expert navigation of unionized and non-unionized environments — collective agreement interpretation, grievance management, discipline, and dispute resolution that keeps organizations protected and workplaces healthy.</p>
+      </div>
+      <div class="expertise-card reveal">
+        <div class="card-icon">🔍</div>
+        <div class="card-title">Workplace Investigations</div>
+        <p class="card-desc">Sensitive, thorough, and legally sound investigations into workplace complaints and misconduct — from fact-finding through findings reports — mitigating organizational and legal risk at every step.</p>
+      </div>
+      <div class="expertise-card reveal">
+        <div class="card-icon">📈</div>
+        <div class="card-title">Workforce Planning & Analytics</div>
+        <p class="card-desc">Data-driven talent gap analysis, HR metrics development, and KPI reporting that gives leadership the insight needed to make confident, strategic people decisions.</p>
+      </div>
+      <div class="expertise-card reveal">
+        <div class="card-icon">🎯</div>
+        <div class="card-title">Performance & Talent Management</div>
+        <p class="card-desc">End-to-end support through the performance cycle — from setting expectations and coaching managers to managing complex performance challenges and supporting growth conversations.</p>
+      </div>
+      <div class="expertise-card reveal">
+        <div class="card-icon">⚖️</div>
+        <div class="card-title">HR Compliance & Legislation</div>
+        <p class="card-desc">Deep working knowledge of ESA, OHSA, WSIB, Human Rights Code, Labour Relations Act, and Pay Equity Act — ensuring policies, programs, and decisions hold up to audit and legal scrutiny.</p>
+      </div>
+      <div class="expertise-card reveal">
+        <div class="card-icon">🌱</div>
+        <div class="card-title">Culture, DEI & Engagement</div>
+        <p class="card-desc">Designing and driving engagement initiatives, DEI action plans, and cultural programs that build high-trust, high-performance teams across diverse and complex organizational environments.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="experience" id="experience">
+  <div class="section-inner">
+    <div class="section-label">Professional Experience</div>
+    <h2 class="section-heading reveal">A Decade of Impact<br/>Across Four Sectors</h2>
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-period">March 2024 – February 2026</div>
+        <div class="timeline-role">Human Resources Business Partner</div>
+        <div class="timeline-company">SE Health &nbsp;·&nbsp; Healthcare Services Sector</div>
+        <ul class="timeline-bullets">
+          <li>Served as a trusted advisor to senior leaders, ensuring workforce decisions aligned with HR best practices, collective agreements, and employment legislation across a large unionized environment.</li>
+          <li>Provided expert guidance on employee relations, discipline, performance management, attendance management, and workplace investigations.</li>
+          <li>Interpreted and applied ESA, OHSA, Human Rights Code, and Labour Relations Act provisions to proactively mitigate organizational and legal risk.</li>
+          <li>Analyzed workforce data and HR metrics to identify trends and present data-driven recommendations to leadership.</li>
+          <li>Partnered with Occupational Health & Safety on accommodation, return-to-work, and modified work programs under WSIB and Pay Equity Act frameworks.</li>
+          <li>Supported DEI initiatives and employee engagement action plans across the organization.</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-period">May 2022 – March 2024</div>
+        <div class="timeline-role">HR & Employee Relations Specialist</div>
+        <div class="timeline-company">Castlegate Logistics Canada Inc. &nbsp;·&nbsp; Logistics Sector</div>
+        <ul class="timeline-bullets">
+          <li>Supported unionized and non-unionized employee groups across multiple provinces, serving as the liaison between management and union representatives.</li>
+          <li>Ensured accurate application of collective agreements and employment legislation, proactively reducing grievance escalations.</li>
+          <li>Conducted workplace investigations and dispute resolution activities with thorough documentation and follow-up.</li>
+          <li>Supported HR compliance reporting, audits, and ROEs in alignment with federal and provincial legislation.</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-period">December 2015 – April 2022</div>
+        <div class="timeline-role">HR Compliance Officer / Labour Relations Analyst</div>
+        <div class="timeline-company">Skadham Oil and Gas Ltd &nbsp;·&nbsp; Energy Sector</div>
+        <ul class="timeline-bullets">
+          <li>Advised senior management on employee relations, discipline, performance management, and terminations — ensuring consistent, legislation-aligned HR application.</li>
+          <li>Conducted sensitive workplace investigations and authored comprehensive findings reports for leadership and legal risk management.</li>
+          <li>Developed HR metrics and KPIs supporting workforce planning, talent strategy, and organizational effectiveness reporting.</li>
+          <li>Led employee engagement initiatives that demonstrably improved retention and satisfaction.</li>
+          <li>Ensured compliance with OHSA, labour legislation, and internal governance frameworks; supported audit readiness.</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-period">March 2014 – November 2014</div>
+        <div class="timeline-role">HR Generalist</div>
+        <div class="timeline-company">TripSavers Ltd &nbsp;·&nbsp; Travel & Services Sector</div>
+        <ul class="timeline-bullets">
+          <li>Supported full-cycle recruitment, onboarding, and employee relations for a diverse workforce.</li>
+          <li>Resolved grievances and conflict resolution matters, maintaining positive employee-management relations.</li>
+          <li>Assisted with HR training program design and policy implementation to support organizational compliance.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills-section" id="skills">
+  <div class="section-inner">
+    <div class="section-label">Skills & Competencies</div>
+    <h2 class="section-heading reveal">The Full Toolkit</h2>
+    <div class="skills-grid">
+      <div class="skill-group reveal">
+        <h3>HR Business Partnering</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">Strategic HR Advisory</span>
+          <span class="skill-tag">Workforce Planning</span>
+          <span class="skill-tag">Talent Management</span>
+          <span class="skill-tag">Performance Management</span>
+          <span class="skill-tag">Manager Coaching</span>
+          <span class="skill-tag">Change Management</span>
+          <span class="skill-tag">HR Program Rollout</span>
+          <span class="skill-tag">Engagement Strategy</span>
+        </div>
+      </div>
+      <div class="skill-group reveal">
+        <h3>Employee & Labour Relations</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">Collective Agreement Interpretation</span>
+          <span class="skill-tag">Grievance Management</span>
+          <span class="skill-tag">Workplace Investigations</span>
+          <span class="skill-tag">Dispute Resolution</span>
+          <span class="skill-tag">Arbitration Support</span>
+          <span class="skill-tag">Mediation Support</span>
+          <span class="skill-tag">Discipline & Termination</span>
+        </div>
+      </div>
+      <div class="skill-group reveal">
+        <h3>Legislation & Compliance</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">ESA</span>
+          <span class="skill-tag">OHSA</span>
+          <span class="skill-tag">WSIB</span>
+          <span class="skill-tag">Human Rights Code</span>
+          <span class="skill-tag">Labour Relations Act</span>
+          <span class="skill-tag">Pay Equity Act</span>
+          <span class="skill-tag">Accommodation & RTW</span>
+          <span class="skill-tag">Audit Readiness</span>
+        </div>
+      </div>
+      <div class="skill-group reveal">
+        <h3>Analytics & Culture</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">HR Analytics</span>
+          <span class="skill-tag">Workforce Reporting</span>
+          <span class="skill-tag">KPI Development</span>
+          <span class="skill-tag">DEI Programs</span>
+          <span class="skill-tag">Employee Engagement</span>
+          <span class="skill-tag">Training & Facilitation</span>
+          <span class="skill-tag">Trend Analysis</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-label" style="margin-top:3.5rem;">HR Systems</div>
+    <div class="systems-grid reveal">
+      <div class="system-chip">Workday</div>
+      <div class="system-chip">ADP Workforce Now</div>
+      <div class="system-chip">UKG (UltiPro)</div>
+      <div class="system-chip">PeopleSoft (Oracle)</div>
+      <div class="system-chip">Power BI</div>
+      <div class="system-chip">Advanced Excel</div>
+      <div class="system-chip">HR Metrics & Reporting</div>
+      <div class="system-chip">Microsoft Office Suite</div>
+    </div>
+  </div>
+</section>
+
+<!-- CREDENTIALS -->
+<section class="credentials" id="credentials">
+  <div class="section-inner">
+    <div class="section-label">Education & Credentials</div>
+    <h2 class="section-heading reveal">Foundations of<br/>Professional Excellence</h2>
+    <div class="cred-grid">
+      <div class="cred-card reveal">
+        <div class="cred-icon">🎓</div>
+        <div class="cred-info">
+          <h4>Post-Graduate Certificate, Human Resources Management</h4>
+          <p>Niagara College, Ontario</p>
+        </div>
+      </div>
+      <div class="cred-card reveal">
+        <div class="cred-icon">🏫</div>
+        <div class="cred-info">
+          <h4>B.Sc., Industrial Relations & Personnel Management</h4>
+          <p>Osun State University</p>
+        </div>
+      </div>
+      <div class="cred-card reveal">
+        <div class="cred-icon">📋</div>
+        <div class="cred-info">
+          <h4>Certified Human Resources Professional (CHRP)</h4>
+          <p>Human Resources Professionals Association (HRPA)</p>
+          <span class="cred-badge">In Progress</span>
+        </div>
+      </div>
+      <div class="cred-card reveal">
+        <div class="cred-icon">💼</div>
+        <div class="cred-info">
+          <h4>Payroll Compliance Practitioner (PCP)</h4>
+          <p>National Payroll Institute</p>
+          <span class="cred-badge">In Progress</span>
+        </div>
+      </div>
+      <div class="cred-card reveal">
+        <div class="cred-icon">☁️</div>
+        <div class="cred-info">
+          <h4>Workday Pro Certification</h4>
+          <p>Workday — HRIS Platform Certification</p>
+        </div>
+      </div>
+      <div class="cred-card reveal">
+        <div class="cred-icon">🦺</div>
+        <div class="cred-info">
+          <h4>Supervisor Health & Safety Awareness</h4>
+          <p>Ontario Ministry of Labour, Immigration, Training and Skills Development</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-inner">
+    <div class="section-label" style="justify-content:center;">Let's Connect</div>
+    <h2 class="section-heading reveal" style="margin-bottom:2.5rem;">Open to Remote<br/>Opportunities Across Canada</h2>
+    <div class="contact-box reveal">
+      <p>I'm currently exploring HR Business Partner opportunities with forward-thinking organizations who value strategic, legislation-informed, and people-centred HR leadership. I'm available for fully remote roles and open to occasional travel as required.</p>
+      <div class="contact-details">
+        <div class="contact-item">📍 Brampton, Ontario, Canada</div>
+        <div class="contact-item">📞 <a href="tel:4374430286">437-443-0286</a></div>
+        <div class="contact-item">✉️ <a href="mailto:supsyolafare@yahoo.com">supsyolafare@yahoo.com</a></div>
+        <div class="contact-item">🔗 <a href="https://www.linkedin.com/in/supsy-olafare" target="_blank">linkedin.com/in/supsy-olafare</a></div>
+      </div>
+      <a href="mailto:supsyolafare@yahoo.com" class="btn-primary">Send a Message</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 <span class="footer-gold">Supsy Olafare</span> · HR Business Partner & Labour Relations</p>
+  <p>Brampton, Ontario · <a href="https://www.linkedin.com/in/supsy-olafare" target="_blank" style="color:var(--gold);text-decoration:none;">LinkedIn ↗</a></p>
+</footer>
+
+<script>
+  // Cursor
+  const cursor = document.getElementById('cursor');
+  document.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX - 4 + 'px';
+    cursor.style.top  = e.clientY - 4 + 'px';
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal, .timeline-item');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+  reveals.forEach(el => observer.observe(el));
+
+  // Nav active state
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 120) current = s.getAttribute('id');
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current
+        ? 'var(--gold)' : '';
+    });
+  });
+</script>
+</body>
+</html>
